@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperMansCalc</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: linear-gradient(135deg, #1e1e2f, #2e2e50);
+    color: #fff;
+  }
+
+  .calc-container {
+    background: #2e2e50;
+    padding: 20px;
+    border-radius: 15px;
+    width: 260px;
+  }
+
+  #display {
+    width: 100%;
+    padding: 15px;
+    font-size: 28px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: right;
+    color: #fff;
+    background: #1e1e2f;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  .btn {
+    flex: 1;
+    margin: 3px;
+    padding: 20px 0;
+    font-size: 22px;
+    border: none;
+    border-radius: 10px;
+    background: #f0a500;
+    color: #1e1e2f;
+    cursor: pointer;
+  }
+
+  .btn-op {
+    background: #ff6b6b;
+    color: #fff;
+  }
+
+  .btn-zero {
+    flex: 2; /* zero is double width */
+  }
+
+  h1 {
+    text-align:center;
+    margin-bottom:10px;
+    font-size: 24px;
+    color:#f0a500;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="calc-container">
+  <h1>PaperMansCalc</h1>
+  <input type="text" id="display" value="0" disabled>
+
+  <!-- Top row: clear (0) and % -->
+  <div class="row">
+    <button class="btn btn-op" onclick="resetDisplay()">0</button>
+    <button class="btn btn-op" onclick="percent()">%</button>
+    <button class="btn btn-op" onclick="press('÷')">÷</button>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="press('7')">7</button>
+    <button class="btn" onclick="press('8')">8</button>
+    <button class="btn" onclick="press('9')">9</button>
+    <button class="btn btn-op" onclick="press('×')">×</button>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="press('4')">4</button>
+    <button class="btn" onclick="press('5')">5</button>
+    <button class="btn" onclick="press('6')">6</button>
+    <button class="btn btn-op" onclick="press('-')">−</button>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="press('1')">1</button>
+    <button class="btn" onclick="press('2')">2</button>
+    <button class="btn" onclick="press('3')">3</button>
+    <button class="btn btn-op" onclick="press('+')">+</button>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-zero" onclick="press('0')">0</button>
+    <button class="btn" onclick="press('.')">.</button>
+    <button class="btn btn-op" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let display = document.getElementById('display');
+  let current = '';
+
+  function press(value) {
+    if(display.value === '0' || display.value === 'Error') {
+      current = value;
+    } else {
+      current += value;
+    }
+    display.value = current;
+  }
+
+  function calculate() {
+    try {
+      let mathStr = current.replace(/÷/g, '/').replace(/×/g, '*');
+      current = eval(mathStr).toString();
+      display.value = current;
+    } catch(e) {
+      display.value = "Error";
+      current = '';
+    }
+  }
+
+  function resetDisplay() {
+    current = '';
+    display.value = '0';
+  }
+
+  function percent() {
+    try {
+      let mathStr = current.replace(/÷/g, '/').replace(/×/g, '*');
+      current = (eval(mathStr)/100).toString();
+      display.value = current;
+    } catch(e) {
+      display.value = "Error";
+      current = '';
+    }
+  }
+</script>
+
+</body>
+</html>
